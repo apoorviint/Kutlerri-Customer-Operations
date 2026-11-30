@@ -30,7 +30,7 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: f.get("email"), password: f.get("password") }),
       });
-      router.replace(me.role === "SCORECARD" ? "/scorecard" : "/dashboard");
+      router.replace(me.role === "LEADERBOARD" ? "/scorecard/board" : "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed");
       setBusy(false);
