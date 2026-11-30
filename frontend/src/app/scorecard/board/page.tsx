@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { addDays, fShort, n0 } from "@/lib/format";
 import { useApi, useMe } from "@/lib/hooks";
 import { Async } from "@/components/ui";
+import RepPhoto from "@/components/RepPhoto";
 
 type Periods = { weeks: { monday: string; through: string; final: boolean }[]; months: { month: string; final: boolean }[] };
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -113,7 +114,7 @@ export default function Leaderboard() {
                             <article key={p.id} className={`lb-card${first ? " first" : ""}`}>
                               <i className="lb-pin" aria-hidden />
                               <div className="lb-who">
-                                <span className="lb-av">{initial(p.name)}</span>
+                                <RepPhoto name={p.name} className="lb-av" />
                                 <div><small>{ordinal[p.place] ?? `${p.place}TH`} PLACE</small><h2>{p.name}</h2></div>
                               </div>
                               <div className="lb-pts"><b>{n0(p.points)}</b><small>PTS</small>{lead > 0 && <span className="lb-lead">+{n0(lead)} LEAD</span>}</div>

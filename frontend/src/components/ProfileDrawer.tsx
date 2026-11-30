@@ -1,5 +1,6 @@
 "use client";
 
+import RepPhoto from "@/components/RepPhoto";
 import { useEffect, useState } from "react";
 import { colorOf, fShort, n0, pct, usd } from "@/lib/format";
 import { useFilters } from "@/lib/filters";
@@ -49,7 +50,7 @@ export default function ProfileDrawer({ kind, id, name, onClose }: { kind: "rep"
     <div className="ppage">
       <header className="phead">
         <div>
-          <div className="ptop"><button className="pback" onClick={onClose}>← Back</button><h2 id={`profile-${kind}-${id}`}>{name}</h2>{p ? chips : null}</div>
+          <div className="ptop"><button className="pback" onClick={onClose}>← Back</button>{kind === "rep" && <RepPhoto name={name} className="pphoto" />}<h2 id={`profile-${kind}-${id}`}>{name}</h2>{p ? chips : null}</div>
           <div className="psub"><span>{fShort(from)} – {fShort(to)} · change the dates in the bar above</span></div>
         </div>
       </header>
