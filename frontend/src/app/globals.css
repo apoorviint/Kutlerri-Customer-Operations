@@ -382,7 +382,8 @@ th.sub{font-weight:600;color:var(--muted)}
 @media (max-width:700px){.sc-kind{grid-template-columns:1fr 1fr}}
 
 /* Leaderboard (the screen for the Customer Ops team) */
-.lb{--lbp:#6B45DA;--lbs:#EFE9FC;background:#FAF7F1;color:#1E1E1E;min-height:100vh;padding:32px 40px 48px;font-family:var(--font-ui)}
+.lb-stage{position:fixed;inset:0;overflow:hidden;background:#FAF7F1}
+.lb{--lbp:#6B45DA;--lbs:#EFE9FC;position:absolute;width:1920px;height:1080px;transform-origin:top left;background:#FAF7F1;color:#1E1E1E;padding:48px 72px 40px;box-sizing:border-box;font-family:var(--font-ui)}
 .lb small{font:600 11px/1.2 var(--font-num);letter-spacing:.16em;text-transform:uppercase;color:var(--lbp)}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .lb-brand{display:flex;align-items:center;gap:20px}
@@ -392,7 +393,7 @@ th.sub{font-weight:600;color:var(--muted)}
 .lb-right{display:flex;align-items:center;gap:18px}
 .lb-week{font:600 13px var(--font-num);letter-spacing:.14em;text-transform:uppercase}
 .lb-live{border:0;cursor:pointer;font-size:inherit;background:var(--lbp);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
-.lb-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.lb-grid{display:grid;grid-template-columns:minmax(0,1fr) 456px;gap:48px;align-items:start}
 .lb-sec{display:flex;gap:16px;align-items:baseline;margin-bottom:20px}
 .lb-sec span{font:600 13px var(--font-num);letter-spacing:.2em;text-transform:uppercase;color:var(--lbp)}
 .lb-sec em{font-style:normal;color:#5b5750;font-size:14px}
@@ -436,7 +437,6 @@ th.sub{font-weight:600;color:var(--muted)}
 .lb-four>div{background:#F4EFE6;border-radius:12px;padding:16px 18px}
 .lb-how{background:#fff;padding:22px;box-shadow:0 8px 24px rgba(60,40,120,.06)}
 .lb-how ul{margin-top:14px;padding-top:12px;border-top:1px dashed #DDD6C8}
-@media (max-width:1100px){.lb-grid{grid-template-columns:1fr}.lb-rail{grid-template-columns:1fr}.lb-card.first{margin-top:0}.lb-row{grid-template-columns:repeat(3,1fr)}.lb{padding:20px 16px}}
 .lb-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lb-pick button{border:1px solid #DDD6C8;background:#fff;color:#1E1E1E;font:600 13px var(--font-ui);padding:8px 14px;border-radius:999px;cursor:pointer}
 .lb-pick button[aria-pressed="true"]{background:var(--lbs);border-color:var(--lbp);color:var(--lbp)}

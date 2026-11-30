@@ -32,6 +32,15 @@ const ordinal = ["", "1ST", "2ND", "3RD"];
 export default function Leaderboard() {
   const me = useMe();
   const router = useRouter();
+  // the screen is laid out for 1920 x 1080 and scaled to fit the window, so all of it is always in view
+  const [size, setSize] = useState({ w: 1920, h: 1080 });
+  useEffect(() => {
+    const fit = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  const scale = Math.min(size.w / 1920, size.h / 1080);
   const [kind, setKind] = useState<"week" | "month">("week");
   const [pick, setPick] = useState<{ week?: string; month?: string }>({});
   const periods = useApi<Periods>("/scorecard/periods?open=1"); // the week or month still building up is the first one
@@ -52,10 +61,10 @@ export default function Leaderboard() {
   }
 
   return (
-    <div className="lb">
+    <div className="lb-stage"><div className="lb" style={{ transform: `scale(${scale})`, left: `${(size.w - 1920 * scale) / 2}px`, top: `${(size.h - 1080 * scale) / 2}px` }}>
       <header className="lb-top">
         <div className="lb-brand">
-          <img src="/kutlerri-logo.png" alt="Kutlerri.ai" width={154} height={30} />
+          <img src="/leaderboard-logo.png" alt="Kutlerri.ai" width={236} height={46} />
           <div className="lb-ttl"><h1>BDR Leaderboard</h1><p>Keep the hustle going, from Dial to Delivery</p></div>
         </div>
         <div className="lb-right">
@@ -78,11 +87,12 @@ export default function Leaderboard() {
         {() => !cur ? <div className="empty">{kind === "week" ? "No week has been counted yet. Monday's points show on Tuesday." : "No month has been counted yet."}</div> : (
           <Async state={board}>
             {(b) => {
-              const all = flat(b);
+              const everyone = flat(b);
+              const all = everyone.slice(0, 7); // the screen shows the top 7
               const top = all.slice(0, 3);
               const rest = all.slice(3);
               const podium = [top[1], top[0], top[2]].filter(Boolean) as Entry[];
-              const team = all.reduce((a, p) => ({ orders: a.orders + p.orders, mql: a.mql + p.mql, conv: a.conv + p.meaningful, dials: a.dials + p.dials }), { orders: 0, mql: 0, conv: 0, dials: 0 });
+              const team = everyone.reduce((a, p) => ({ orders: a.orders + p.orders, mql: a.mql + p.mql, conv: a.conv + p.meaningful, dials: a.dials + p.dials }), { orders: 0, mql: 0, conv: 0, dials: 0 });
               const mvp = flat(last.data)[0];
               return (
                 <div className="lb-grid">
@@ -160,6 +170,6 @@ export default function Leaderboard() {
           </Async>
         )}
       </Async>
-    </div>
+    </div></div>
   );
 }
