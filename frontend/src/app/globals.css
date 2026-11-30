@@ -441,3 +441,54 @@ th.sub{font-weight:600;color:var(--muted)}
 .lb-pick button{border:1px solid #DDD6C8;background:#fff;color:#1E1E1E;font:600 13px var(--font-ui);padding:8px 14px;border-radius:999px;cursor:pointer}
 .lb-pick button[aria-pressed="true"]{background:var(--lbs);border-color:var(--lbp);color:var(--lbp)}
 .lb-pick select{border:1px solid #DDD6C8;background:#fff;color:#1E1E1E;font:600 13px var(--font-ui);padding:8px 12px;border-radius:999px}
+
+/* Leaderboard: podium like the design (rail, pins, torn receipt edge) and a larger side panel */
+.lb-grid{grid-template-columns:minmax(0,1fr) 580px}
+.lb-rail{position:relative;border-top:0;padding-top:0;gap:32px;margin-top:14px;align-items:start}
+.lb-rail::before{content:"";position:absolute;left:-72px;right:0;top:0;height:3px;background:#1E1E1E}
+.lb-card{position:relative;margin-top:54px;padding:30px 34px 38px;border-radius:0;box-shadow:0 14px 34px rgba(60,40,120,.10)}
+.lb-card.first{margin-top:0;border-top:5px solid var(--lbp)}
+.lb-card::before{content:"";position:absolute;left:50%;top:-54px;width:3px;height:54px;background:#1E1E1E;transform:translateX(-50%)}
+.lb-card.first::before{display:none}
+.lb-card::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:conic-gradient(from -45deg at bottom,#0000,#fff 1deg 89deg,#0000 90deg) 0 0/20px 100%}
+.lb-pin{position:absolute;left:50%;top:-68px;width:30px;height:30px;border-radius:9px;background:#1E1E1E;transform:translateX(-50%);z-index:2}
+.lb-pin::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.lb-card.first .lb-pin{top:-17px}
+.lb-who h2{font-size:42px}
+.lb-who small{font-size:13px;letter-spacing:.22em}
+.lb-av{width:62px;height:62px;font-size:26px}
+.lb-card.first .lb-av{width:74px;height:74px;font-size:30px}
+.lb-pts{padding:22px 0}
+.lb-pts b{font-size:104px}
+.lb-card.first .lb-pts b{font-size:128px}
+.lb-pts small{font-size:15px}
+.lb-lead{font-size:14px;padding:8px 16px}
+.lb-card li{font-size:23px;padding:7px 0 7px 22px}
+.lb-card li::before{width:8px;height:8px}
+.lb-side{gap:26px}
+.lb-mvp{padding:32px}
+.lb-mvp small,.lb-team small,.lb-how small{font-size:14px}
+.lb-mvp em{font-size:13px}
+.lb-mvp h2{font-size:84px;margin:18px 0}
+.lb-two>div{padding:18px 22px}
+.lb-two b,.lb-four b{font-size:48px}
+.lb-two small,.lb-four small{font-size:13px}
+.lb-team{padding:28px}
+.lb-four>div{padding:20px 22px}
+.lb-how{padding:28px}
+.lb-how li{font-size:24px;padding:8px 0 8px 22px}
+.lb{padding:36px 72px 24px}
+.lb-top{margin-bottom:20px}
+.lb-sec{margin-bottom:14px}
+.lb-card{padding:26px 34px 34px}
+.lb-av{width:56px;height:56px;font-size:24px}
+.lb-card.first .lb-av{width:68px;height:68px}
+.lb-pts{padding:16px 0}
+.lb-pts b{font-size:96px}
+.lb-card.first .lb-pts b{font-size:116px}
+.lb-card li{font-size:21px;padding:5px 0 5px 22px}
+.lb-chase{margin-top:30px}
+.lb-row{padding:10px 22px;margin-bottom:10px;font-size:25px}
+.lb-row>b{font-size:36px}
+.lb-nm{font-size:27px}
+.lb-av.sm{width:40px;height:40px;font-size:18px}

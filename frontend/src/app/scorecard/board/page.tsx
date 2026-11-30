@@ -105,6 +105,7 @@ export default function Leaderboard() {
                           const lead = first && top[1] ? p.points - top[1].points : 0;
                           return (
                             <article key={p.id} className={`lb-card${first ? " first" : ""}`}>
+                              <i className="lb-pin" aria-hidden />
                               <div className="lb-who">
                                 <span className="lb-av">{initial(p.name)}</span>
                                 <div><small>{ordinal[p.place] ?? `${p.place}TH`} PLACE</small><h2>{p.name}</h2></div>
