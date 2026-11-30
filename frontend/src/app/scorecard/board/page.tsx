@@ -61,7 +61,7 @@ export default function Leaderboard() {
   }
 
   return (
-    <div className="lb-stage"><div className="lb" style={{ transform: `scale(${scale})`, left: `${(size.w - 1920 * scale) / 2}px`, top: `${(size.h - 1080 * scale) / 2}px` }}>
+    <div className="lb-stage"><div className="lb" style={{ transform: `scale(${scale})`, width: `${size.w / scale}px`, height: `${size.h / scale}px` }}>
       <header className="lb-top">
         <div className="lb-brand">
           <img src="/leaderboard-logo.png" alt="Kutlerri.ai" width={236} height={46} />
