@@ -492,3 +492,9 @@ th.sub{font-weight:600;color:var(--muted)}
 .lb-row>b{font-size:36px}
 .lb-nm{font-size:27px}
 .lb-av.sm{width:40px;height:40px;font-size:18px}
+/* Leaderboard: a larger header */
+.lb-brand img{width:300px;height:auto}
+.lb-ttl h1{font-size:38px}
+.lb-ttl p{font-size:18px}
+.lb-pick button,.lb-pick select{font-size:18px;padding:11px 20px}
+.lb-live{font-size:18px;padding:13px 26px}
