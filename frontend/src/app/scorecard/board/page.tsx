@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { addDays, fShort, n0 } from "@/lib/format";
 import { useApi, useMe } from "@/lib/hooks";
@@ -35,12 +35,14 @@ export default function Leaderboard() {
   // the screen is laid out for 1920 x 1080 and scaled to fit the window, so all of it is always in view
   const [size, setSize] = useState({ w: 1920, h: 1080 });
   useEffect(() => {
-    const fit = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    const fit = () => { setSize({ w: window.innerWidth, h: window.innerHeight }); setShrink(1); };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
-  const scale = Math.min(size.w / 1920, size.h / 1080);
+  const [shrink, setShrink] = useState(1); // smaller when the content is taller than the window, so nothing is cut off
+  const scale = Math.min(size.w / 1920, size.h / 1080) * shrink;
+  const stage = useRef<HTMLDivElement>(null);
   const [kind, setKind] = useState<"week" | "month">("week");
   const [pick, setPick] = useState<{ week?: string; month?: string }>({});
   const periods = useApi<Periods>("/scorecard/periods?open=1"); // the week or month still building up is the first one
@@ -50,6 +52,10 @@ export default function Leaderboard() {
   const label = (st: string) => kind === "week" ? `Week ${weekNumber(st)} · ${fShort(st)} – ${fShort(addDays(st, 6))}` : monthName(st);
   const board = useApi<Board>(cur ? `/scorecard?kind=${kind}&start=${cur}` : null);
   const last = useApi<Board>(prev ? `/scorecard?kind=${kind}&start=${prev}` : null);
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (el && el.scrollHeight > el.clientHeight + 1) setShrink((s) => s * (el.clientHeight / el.scrollHeight) * 0.99);
+  }, [size, shrink, board.data, last.data, kind, cur]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = "light";
@@ -61,7 +67,7 @@ export default function Leaderboard() {
   }
 
   return (
-    <div className="lb-stage"><div className="lb" style={{ transform: `scale(${scale})`, width: `${size.w / scale}px`, height: `${size.h / scale}px` }}>
+    <div className="lb-stage"><div className="lb" ref={stage} style={{ transform: `scale(${scale})`, width: `${size.w / scale}px`, height: `${size.h / scale}px` }}>
       <header className="lb-top">
         <div className="lb-brand">
           <img src="/leaderboard-logo.png" alt="Kutlerri.ai" width={236} height={46} />
