@@ -1,13 +1,13 @@
 // The shapes the backend sends. Every number on screen is worked out on the server.
 
 export type DispositionKey =
-  | "mql" | "interested" | "callback" | "not_interested" | "wrong_number" | "mql_fu" | "dnc" | "no_answer" | "bad_number" | "voicemail" | "meeting";
+  | "mql" | "interested" | "callback" | "not_interested" | "wrong_number" | "mql_fu" | "dnc" | "no_answer" | "bad_number" | "voicemail" | "meeting" | "receptionist";
 
 export type Stats = {
   calls: number; connects: number; meaningful: number;
   mql: number; mqlOver90: number; mqlUnder90: number;
   answered: number; notAnswered: number; revenue?: number; kutlerriRevenue?: number;
-  dispositions: Record<"mql" | "interested" | "callback" | "not_interested" | "wrong_number" | "mql_fu" | "dnc" | "no_answer" | "bad_number", number>;
+  dispositions: Record<"mql" | "interested" | "callback" | "not_interested" | "wrong_number" | "mql_fu" | "dnc" | "receptionist" | "no_answer" | "bad_number", number>;
 };
 
 export type Range = { from: string; to: string };

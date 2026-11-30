@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import ClientView from "@/components/ClientView";
 import Header from "@/components/Header";
 import OverviewView from "@/components/OverviewView";
 import RepView from "@/components/RepView";
 import { FiltersProvider } from "@/lib/filters";
+import { useMe } from "@/lib/hooks";
 
 type Tab = "overview" | "ops" | "client";
 const TABS: [Tab, string][] = [["overview", "Overview"], ["ops", "By Rep"], ["client", "By Client"]];
@@ -13,6 +15,11 @@ const TABS: [Tab, string][] = [["overview", "Overview"], ["ops", "By Rep"], ["cl
 export default function Dashboard() {
   // the Overview is the page you land on, every time
   const [tab, setTab] = useState<Tab>("overview");
+  const me = useMe();
+  const router = useRouter();
+  const scorecardOnly = me?.role === "SCORECARD"; // that login sees the scorecard and nothing else
+  useEffect(() => { if (scorecardOnly) router.replace("/scorecard"); }, [scorecardOnly, router]);
+  if (scorecardOnly) return null;
   return (
     <FiltersProvider>
       <Header />

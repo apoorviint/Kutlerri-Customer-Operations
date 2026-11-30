@@ -34,9 +34,9 @@ export function presetRange(k: Preset, today: string): [string, string] | null {
 export const LABELS: Record<DispositionKey, string> = {
   mql: "MQL", interested: "Interested / FUP Needed", callback: "Call Back Later", not_interested: "Not Interested",
   wrong_number: "Wrong Number", mql_fu: "MQL Follow-Up", dnc: "Do Not Call Again", no_answer: "No Answer", bad_number: "Bad Number",
-  voicemail: "Left Voicemail", meeting: "Meeting Set",
+  voicemail: "Left Voicemail", meeting: "Meeting Set", receptionist: "Receptionist",
 };
-export const ANSWERED_KEYS = ["mql", "interested", "callback", "not_interested", "wrong_number", "mql_fu", "dnc"] as const;
+export const ANSWERED_KEYS = ["mql", "interested", "callback", "not_interested", "wrong_number", "mql_fu", "dnc", "receptionist"] as const;
 export const NOT_ANSWERED_KEYS = ["no_answer", "bad_number"] as const;
 
 // The six clients each keep one colour everywhere (dots, chips, tables).

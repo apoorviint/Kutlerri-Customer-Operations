@@ -25,12 +25,12 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      await api<Me>("/auth/login", {
+      const me = await api<Me>("/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: f.get("email"), password: f.get("password") }),
       });
-      router.replace("/dashboard");
+      router.replace(me.role === "SCORECARD" ? "/scorecard" : "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed");
       setBusy(false);

@@ -370,3 +370,13 @@ th.sub{font-weight:600;color:var(--muted)}
 .login .or{margin:0;text-align:center;color:var(--muted);font-size:12px}
 .clientpick{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .clientpick input{min-width:220px}
+
+/* Representative scorecard */
+.sc-kind{grid-template-columns:repeat(2,minmax(0,260px))}
+.sc-note{margin:0 0 10px}
+.sc-rank{font-size:18px;font-weight:800;width:56px}
+.sc-pts{font-size:20px;font-weight:800;color:var(--accent-ink)}
+.sc-top .sc-rank{color:var(--accent-ink)}
+.sc-r1{background:var(--accent-soft)}
+.sc-panel td small{display:block}
+@media (max-width:700px){.sc-kind{grid-template-columns:1fr 1fr}}

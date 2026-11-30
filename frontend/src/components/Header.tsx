@@ -65,6 +65,7 @@ export default function Header() {
         </button>
         {me && (
           <span className="who-am-i">
+            <Link href="/scorecard" className="adminlink">Scorecard</Link>
             {me.role === "ADMIN" && <Link href="/admin" className="adminlink">Admin console</Link>}
             <button onClick={signOut}>Sign out</button>
           </span>
