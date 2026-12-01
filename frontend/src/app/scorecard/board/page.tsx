@@ -16,7 +16,7 @@ type Person = { id: number; name: string; dials: number; meaningful: number; mql
 type Board = { through: string | null; final: boolean; rows: { rank: number; points: number; names: string; people: Person[] }[] };
 type Entry = Person & { place: number };
 
-const MQL_POINTS = 20;
+const MQL_POINTS = 8;
 
 function weekNumber(iso: string) {
   const d = new Date(iso + "T00:00:00Z");
@@ -167,8 +167,8 @@ export default function Leaderboard() {
                     <div className="lb-how">
                       <small>HOW POINTS WORK</small>
                       <ul>
-                        <li><span>Order closed</span><b>300</b></li><li><span>MQL</span><b>20</b></li>
-                        <li><span>Conversation (90s+)</span><b>5</b></li><li><span>Every 10 dials</span><b>1</b></li>
+                        <li><span>Order closed</span><b>300</b></li><li><span>MQL</span><b>8</b></li>
+                        <li><span>Conversation (90s+)</span><b>4</b></li><li><span>Every 10 dials</span><b>1</b></li>
                       </ul>
                     </div>
                   </aside>

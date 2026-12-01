@@ -76,7 +76,7 @@ export default function ScorecardView() {
                       </div>
                     )}
                     <p className="pnote">
-                      How points are earned: 1 point for every 10 dials (at most 20 a day, at 200 dials) · 5 for each meaningful conversation (90+ seconds) · 20 for each MQL · 300 for each order closed (paid that day).
+                      How points are earned: 1 point for every 10 dials (at most 20 a day, at 200 dials) · 4 for each meaningful conversation (90+ seconds) · 8 for each MQL · 300 for each order closed (paid that day).
                       A week is Monday to Sunday, so payments made on the weekend count too; a day is counted from the next morning, and the week is final on Monday. When people tie, their names share one line.
                     </p>
                   </>
