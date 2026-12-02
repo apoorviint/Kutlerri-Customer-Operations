@@ -101,6 +101,8 @@ export default function Leaderboard() {
               const podium = [top[1], top[0], top[2]].filter(Boolean) as Entry[];
               const team = everyone.reduce((a, p) => ({ orders: a.orders + p.orders, mql: a.mql + p.mql, conv: a.conv + p.meaningful, dials: a.dials + p.dials }), { orders: 0, mql: 0, conv: 0, dials: 0 });
               const mvp = flat(last.data)[0];
+              // orders paid before 30 Nov 2026 are all 300; from then on the order bucket decides
+              const byBucket = kind === "week" ? addDays(cur, 6) >= "2026-11-30" : cur >= "2026-12"; // November 2026 shows 300
               return (
                 <div className="lb-grid">
                   <div className="lb-main">
@@ -167,7 +169,10 @@ export default function Leaderboard() {
                     <div className="lb-how">
                       <small>HOW POINTS WORK</small>
                       <ul>
-                        <li><span>Order closed</span><b>300</b></li><li><span>MQL</span><b>8</b></li>
+                        {byBucket
+                          ? <><li><span>Net new order</span><b>300</b></li><li><span>Repeat order</span><b>200</b></li><li><span>Email order</span><b>100</b></li></>
+                          : <li><span>Order closed</span><b>300</b></li>}
+                        <li><span>MQL</span><b>8</b></li>
                         <li><span>Conversation (90s+)</span><b>4</b></li><li><span>Every 10 dials</span><b>1</b></li>
                       </ul>
                     </div>
