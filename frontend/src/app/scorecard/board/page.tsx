@@ -170,7 +170,7 @@ export default function Leaderboard() {
                       <small>HOW POINTS WORK</small>
                       <ul>
                         {byBucket
-                          ? <><li><span>Net new order</span><b>300</b></li><li><span>Repeat order</span><b>200</b></li><li><span>Email order</span><b>100</b></li></>
+                          ? <><li><span>Net new order</span><b>300</b></li><li><span>Repeat order</span><b>200</b></li><li><span>Touch point order</span><b>100</b></li></>
                           : <li><span>Order closed</span><b>300</b></li>}
                         <li><span>MQL</span><b>8</b></li>
                         <li><span>Conversation (90s+)</span><b>4</b></li><li><span>Every 10 dials</span><b>1</b></li>
